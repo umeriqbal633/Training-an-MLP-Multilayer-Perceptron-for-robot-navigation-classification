@@ -1,0 +1,36 @@
+wall_follower_node:
+  ros__parameters:
+
+    # ── Model paths ────────────────────────────────────────────────────────────
+    # Update these to the absolute WSL2 paths of your Phase 1 .pkl files.
+    # Example: /mnt/c/Users/PMLS/Downloads/wall-following-robot-portfolio/models/best_model_pipeline.pkl
+    model_path:           ""
+    label_encoder_path:   ""
+
+    # ── Topic names ───────────────────────────────────────────────────────────
+    scan_topic:           "/scan"
+    cmd_vel_topic:        "/cmd_vel"
+
+    # ── Sensor extraction ─────────────────────────────────────────────────────
+    # Angular window (degrees) centred on 0° (front) and 90° (left)
+    front_angle_deg:      30.0
+    left_angle_deg:       30.0
+
+    # Clip sensor readings beyond this distance (metres)
+    max_range_clamp:      5.0
+
+sensor_bridge_node:
+  ros__parameters:
+
+    # 'replay' — publish synthetic /scan from CSV rows
+    # 'monitor' — print live sensor + prediction table to terminal
+    mode:         "replay"
+
+    # Absolute path to the Phase 1 dataset CSV (for replay mode)
+    csv_path:     ""
+
+    # Publishing rate in Hz (replay mode)
+    replay_hz:    10.0
+
+    # Loop the CSV replay when end is reached
+    loop:         true
